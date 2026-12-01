@@ -80,21 +80,21 @@ Generative AI (via the `@google/genai` SDK on the Node.js/Express backend) is ap
 Every AI endpoint uses structured JSON schemas, explicit output token caps (`1024` or `4096` tokens), bounded context truncation/sanitization, and a capped model fallback list that aborts immediately on non-transient HTTP errors (`400`, `401`, `403`, `404`, `422`).
 
 ---
-
 ## 6. System Architecture
 
+```mermaid
 flowchart LR
-    U[Athlete / PWA Browser] --> UI[React 19 + TypeScript UI]
-    UI --> DET[Deterministic Engines\nBrzycki 1RM, Coach Rules, 4-Ring, SVG Analytics]
-    UI --> LS[(localStorage DB)]
-    UI -->|Firebase Auth + Owner-Only Rules| FS[(Cloud Firestore)]
-    UI -->|HTTPS + Bearer ID Token| API[Express Backend Server]
-    API --> SEC[Auth Guard, UID Allowlist & Rate/Quota Control]
-    SEC --> VAL[Payload, MIME Magic-Byte & Zip-Bomb Validators]
-    VAL --> GEM[Google Gemini API]
+    U["Athlete / PWA Browser"] --> UI["React 19 + TypeScript UI"]
+    UI --> DET["Deterministic Engines<br/>Brzycki 1RM, Coach Rules,<br/>4-Ring, SVG Analytics"]
+    UI --> LS[("localStorage DB")]
+    UI -->|Firebase Auth + Owner-Only Rules| FS[("Cloud Firestore")]
+    UI -->|HTTPS + Bearer ID Token| API["Express Backend Server"]
+    API --> SEC["Auth Guard, UID Allowlist & Rate/Quota Control"]
+    SEC --> VAL["Payload, MIME Magic-Byte & Zip-Bomb Validators"]
+    VAL --> GEM["Google Gemini API"]
+```
 
-    
-```mermaid ```
+---
 
 
 
