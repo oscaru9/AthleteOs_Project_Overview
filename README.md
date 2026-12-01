@@ -84,3 +84,12 @@ Every AI endpoint uses structured JSON schemas, explicit output token caps (`102
 ## 6. System Architecture
 
 ```mermaid
+flowchart LR
+    U[Athlete / PWA Browser] --> UI[React 19 + TypeScript UI]
+    UI --> DET[Deterministic Engines\nBrzycki 1RM, Coach Rules, 4-Ring, SVG Analytics]
+    UI --> LS[(localStorage DB)]
+    UI -->|Firebase Auth + Owner-Only Rules| FS[(Cloud Firestore)]
+    UI -->|HTTPS + Bearer ID Token| API[Express Backend Server]
+    API --> SEC[Auth Guard, UID Allowlist & Rate/Quota Control]
+    SEC --> VAL[Payload, MIME Magic-Byte & Zip-Bomb Validators]
+    VAL --> GEM[Google Gemini API]
