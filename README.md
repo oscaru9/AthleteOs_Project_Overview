@@ -93,6 +93,12 @@ flowchart LR
     SEC --> VAL[Payload, MIME Magic-Byte & Zip-Bomb Validators]
     VAL --> GEM[Google Gemini API]
 
+    
+```mermaid ```
+
+
+
+
 ## 7. AI-Assisted Development Methodology
 
 AthleteOS was developed through an iterative **AI-assisted development workflow**, combining human problem-solving, mathematical reasoning, functional design, and AI-generated software implementation.
@@ -185,4 +191,3 @@ Potential future development directions include:
 5. Implementing scalable resource management if the application transitions beyond personal use.
 
 
-```mermaid
